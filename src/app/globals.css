@@ -1,26 +1,145 @@
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* surfaces - each step is barely lighter */
+  --bg-0: #000000;
+  --bg-1: #0a0a0a;
+  --bg-2: #111111;
+  --bg-3: #1a1a1a;
+  --bg-4: #242424;
+
+  /* gold - used sparingly, not everywhere */
+  --gold: #c9a84c;
+  --gold-dim: rgba(201, 168, 76, 0.08);
+  --gold-border: rgba(201, 168, 76, 0.2);
+
+  /* text - 3-level hierarchy, strict */
+  --t1: #ededed;
+  --t2: #878787;
+  --t3: #3d3d3d;
+
+  /* borders - almost invisible */
+  --b1: rgba(255, 255, 255, 0.06);
+  --b2: rgba(255, 255, 255, 0.1);
+  --b3: rgba(255, 255, 255, 0.16);
+
+  /* type */
+  --display: "Clash Display", sans-serif;
+  --body: "DM Sans", sans-serif;
+
+  /* single easing used everywhere */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg-0);
+  color: var(--t1);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* RULE: alternate section backgrounds strictly:
+   section 1 -> --bg-0
+   section 2 -> --bg-1
+   section 3 -> --bg-0
+   Never two identical bg values adjacent. */
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-0);
+  color: var(--t1);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.stream-cursor::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 16px;
+  margin-left: 2px;
+  background: var(--gold);
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: -600px 0;
+  }
+
+  to {
+    background-position: 600px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+  background-size: 1200px 100%;
+  animation: skeleton-shimmer 1.6s ease infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 0.9s var(--ease) infinite;
+}
+
+.omniq-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.omniq-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.omniq-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--bg-4);
+  border-radius: 9999px;
 }
