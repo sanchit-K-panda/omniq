@@ -17,7 +17,8 @@ export async function POST(request: Request) {
             controller.enqueue(encoder.encode(chunk));
           });
           controller.close();
-        } catch {
+        } catch (error) {
+          console.error("Arambha Stream Error:", error);
           controller.enqueue(
             encoder.encode(
               "[General]\n\n**Ārambha is temporarily unavailable.**\nPlease retry in a moment.\nFOLLOW_UPS: [\"Try again now?\", \"Show me a shorter answer\", \"Can you summarize this in bullets?\"]",
@@ -34,7 +35,8 @@ export async function POST(request: Request) {
         "Cache-Control": "no-cache, no-transform",
       },
     });
-  } catch {
+  } catch (error) {
+    console.error("Arambha API Error:", error);
     return Response.json({ error: "Invalid request payload." }, { status: 400 });
   }
 }

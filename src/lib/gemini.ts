@@ -2,7 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 import type { GrowthInput, GrowthOutput, ArambhaApiMessage } from "@/lib/types";
 
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-1.5-flash";
 
 function getGenAI() {
   const key = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
