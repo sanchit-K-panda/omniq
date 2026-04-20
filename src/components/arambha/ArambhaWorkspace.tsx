@@ -6,7 +6,7 @@ import { Fragment, useCallback, useMemo, useRef, useState } from "react";
 
 import { fadeUp } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import type { OmniQApiMessage, OmniQDomain, OmniQMessage } from "@/lib/types";
+import type { ArambhaApiMessage, ArambhaDomain, ArambhaMessage } from "@/lib/types";
 
 type ConversationEntry = {
   id: string;
@@ -21,12 +21,12 @@ const starterConversations: ConversationEntry[] = [
   { id: "4", preview: "Explain quantum tunneling in plain English" },
 ];
 
-const initialAssistant: OmniQMessage = {
+const initialAssistant: ArambhaMessage = {
   id: "welcome-assistant",
   role: "assistant",
   domain: "General",
   content:
-    "**OmniQ is online.** Ask anything across science, finance, law, health, technology, creativity, or history.",
+    "**Ārambha is online.** Ask anything across science, finance, law, health, technology, creativity, or history.",
   followUps: [
     "What can you solve fastest?",
     "How detailed can your answers be?",
@@ -36,7 +36,7 @@ const initialAssistant: OmniQMessage = {
 
 function parseAssistantResponse(text: string): {
   content: string;
-  domain: OmniQDomain;
+  domain: ArambhaDomain;
   followUps: string[];
 } {
   const domainMatch = text.match(/^\[(Science|Finance|Legal|Health|Tech|Creative|History|General)\]/m);
@@ -63,7 +63,7 @@ function parseAssistantResponse(text: string): {
 
   return {
     content: cleaned,
-    domain: (domainMatch?.[1] as OmniQDomain) ?? "General",
+    domain: (domainMatch?.[1] as ArambhaDomain) ?? "General",
     followUps,
   };
 }
@@ -109,15 +109,15 @@ function renderMarkdown(content: string) {
   });
 }
 
-export function OmniQWorkspace() {
+export function ArambhaWorkspace() {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   const [conversations, setConversations] = useState<ConversationEntry[]>(starterConversations);
-  const [messages, setMessages] = useState<OmniQMessage[]>([initialAssistant]);
+  const [messages, setMessages] = useState<ArambhaMessage[]>([initialAssistant]);
   const [input, setInput] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
-  const [activeDomain, setActiveDomain] = useState<OmniQDomain>("General");
+  const [activeDomain, setActiveDomain] = useState<ArambhaDomain>("General");
 
   const hasInput = input.trim().length > 0;
 
@@ -159,13 +159,13 @@ export function OmniQWorkspace() {
         return;
       }
 
-      const userMessage: OmniQMessage = {
+      const userMessage: ArambhaMessage = {
         id: crypto.randomUUID(),
         role: "user",
         content: prompt,
       };
 
-      const streamingAssistant: OmniQMessage = {
+      const streamingAssistant: ArambhaMessage = {
         id: crypto.randomUUID(),
         role: "assistant",
         content: "",
@@ -173,7 +173,7 @@ export function OmniQWorkspace() {
       };
 
       const nextMessages = [...messages, userMessage, streamingAssistant];
-      const apiMessages: OmniQApiMessage[] = [...messages, userMessage]
+      const apiMessages: ArambhaApiMessage[] = [...messages, userMessage]
         .filter((message) => message.content.trim().length > 0)
         .map((message) => ({
           role: message.role === "assistant" ? "model" : "user",
@@ -193,14 +193,14 @@ export function OmniQWorkspace() {
       });
 
       try {
-        const response = await fetch("/api/omniq", {
+        const response = await fetch("/api/arambha", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ messages: apiMessages }),
         });
 
         if (!response.ok || !response.body) {
-          throw new Error("OmniQ streaming request failed.");
+          throw new Error("Ārambha streaming request failed.");
         }
 
         const reader = response.body.getReader();
@@ -255,7 +255,7 @@ export function OmniQWorkspace() {
                   ...message,
                   domain: "General",
                   content:
-                    "**OmniQ is currently rate-limited.** Retry in a few seconds and I will continue from exactly where we left off.",
+                    "**Ārambha is currently rate-limited.** Retry in a few seconds and I will continue from exactly where we left off.",
                   followUps: fallbackFollowUps,
                 }
               : message,
@@ -285,7 +285,7 @@ export function OmniQWorkspace() {
             </button>
           </div>
 
-          <div className="omniq-scrollbar mt-6 h-[calc(100%-96px)] overflow-y-auto px-3 pb-12">
+          <div className="arambha-scrollbar mt-6 h-[calc(100%-96px)] overflow-y-auto px-3 pb-12">
             <div className="space-y-1">
               {conversations.map((item) => (
                 <button
@@ -317,7 +317,7 @@ export function OmniQWorkspace() {
           <header className="flex h-12 items-center justify-between border-b border-[color:var(--b1)] px-6 max-[375px]:px-4">
             <div className="flex items-center gap-3">
               <h1 className="font-[var(--display)] text-[14px] font-medium text-[color:var(--t1)]">
-                OmniQ AI
+                Ārambha AI
               </h1>
               <span className="rounded-full border border-[color:var(--b2)] bg-[color:var(--bg-3)] px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[color:var(--t2)]">
                 {activeDomain}
@@ -333,7 +333,7 @@ export function OmniQWorkspace() {
             </button>
           </header>
 
-          <div className="omniq-scrollbar flex-1 overflow-y-auto px-6 py-6 max-[375px]:px-4">
+          <div className="arambha-scrollbar flex-1 overflow-y-auto px-6 py-6 max-[375px]:px-4">
             <div className="mx-auto w-full max-w-[920px]">
               <AnimatePresence initial={false}>
                 {messages.map((message) => {
@@ -436,7 +436,7 @@ export function OmniQWorkspace() {
             </form>
 
             <p className="mt-2 text-center text-[11px] text-[color:var(--t3)]">
-              OmniQ can make mistakes. Use judgment for important decisions.
+              Ārambha can make mistakes. Use judgment for important decisions.
             </p>
           </div>
         </div>

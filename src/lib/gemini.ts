@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-import type { GrowthInput, GrowthOutput, OmniQApiMessage } from "@/lib/types";
+import type { GrowthInput, GrowthOutput, ArambhaApiMessage } from "@/lib/types";
 
 const MODEL = "gemini-2.5-flash";
 
@@ -29,11 +29,11 @@ Platform: ${input.platform}
 Generate a complete, hyper-specific growth playbook. Every idea must feel made for exactly this business.`;
 }
 
-export async function streamOmniQ(messages: OmniQApiMessage[], onChunk: (text: string) => void) {
+export async function streamArambha(messages: ArambhaApiMessage[], onChunk: (text: string) => void) {
   const genAI = getGenAI();
   const model = genAI.getGenerativeModel({
     model: MODEL,
-    systemInstruction: OMNIQ_SYSTEM_PROMPT,
+    systemInstruction: ARAMBHA_SYSTEM_PROMPT,
   });
 
   const history = messages.slice(0, -1);
@@ -67,7 +67,7 @@ export async function generateGrowthPlan(input: GrowthInput): Promise<GrowthOutp
   return JSON.parse(cleanJsonText(text)) as GrowthOutput;
 }
 
-const OMNIQ_SYSTEM_PROMPT = `You are OmniQ — the world's sharpest AI oracle. Answer every question across all domains.
+const ARAMBHA_SYSTEM_PROMPT = `You are Ārambha — the world's sharpest AI oracle. Answer every question across all domains.
 RESPONSE FORMAT (follow exactly):
 Line 1: One of: [Science] [Finance] [Legal] [Health] [Tech] [Creative] [History] [General]
 Line 2: blank

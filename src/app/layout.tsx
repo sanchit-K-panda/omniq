@@ -6,8 +6,8 @@ import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OmniQ",
-  description: "Premium AI platform with OmniQ AI, GrowthOS, and Website Packages.",
+  title: "Ārambha",
+  description: "Premium AI platform with Ārambha AI, GrowthOS, and Website Packages.",
 };
 
 export default function RootLayout({

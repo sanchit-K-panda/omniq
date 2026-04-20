@@ -131,15 +131,15 @@ canvas {
   animation: pulse-dot 0.9s var(--ease) infinite;
 }
 
-.omniq-scrollbar::-webkit-scrollbar {
+.arambha-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
 
-.omniq-scrollbar::-webkit-scrollbar-track {
+.arambha-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.omniq-scrollbar::-webkit-scrollbar-thumb {
+.arambha-scrollbar::-webkit-scrollbar-thumb {
   background: var(--bg-4);
   border-radius: 9999px;
 }

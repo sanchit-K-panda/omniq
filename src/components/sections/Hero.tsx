@@ -19,7 +19,7 @@ export function Hero() {
           variants={fadeUp}
           className="inline-flex rounded-full border border-[color:var(--b1)] px-3 py-1 text-[12px] font-medium uppercase tracking-[0.12em] text-[color:var(--t3)]"
         >
-          OmniQ - AI Platform
+          Ārambha - AI Platform
         </motion.span>
 
         <motion.h1
@@ -39,10 +39,10 @@ export function Hero() {
 
         <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/omniq"
+            href="/arambha"
             className="inline-flex items-center rounded-[8px] bg-[color:var(--gold)] px-6 py-2.5 text-[14px] font-semibold text-black transition-all duration-200 [transition-timing-function:var(--ease)] hover:brightness-110"
           >
-            Ask OmniQ →
+            Ask Ārambha →
           </Link>
           <Link
             href="/growthos"

@@ -10,7 +10,7 @@ import { fadeIn, fadeUp, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "OmniQ AI", href: "/omniq" },
+  { label: "Ārambha AI", href: "/arambha" },
   { label: "GrowthOS", href: "/growthos" },
   { label: "Websites", href: "/#packages" },
 ];
@@ -86,7 +86,7 @@ export function Navbar() {
           href="/"
           className="font-[var(--display)] text-[16px] font-semibold tracking-[-0.02em] text-[color:var(--t1)]"
         >
-          OMNIQ
+          ĀRAMBHA
         </Link>
 
         <div className="hidden items-center gap-7 md:flex">
@@ -107,7 +107,7 @@ export function Navbar() {
         <div className="hidden md:block"
         >
           <Link
-            href="/omniq"
+            href="/arambha"
             className="inline-flex items-center rounded-[8px] border border-[color:var(--b3)] px-4 py-1.5 text-[14px] font-medium text-[color:var(--t1)] transition-all duration-200 [transition-timing-function:var(--ease)] hover:border-[color:var(--gold-border)] hover:bg-[color:var(--gold-dim)]"
           >
             Get Started
@@ -165,7 +165,7 @@ export function Navbar() {
                 transition={{ delay: 0.18, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Link
-                  href="/omniq"
+                  href="/arambha"
                   onClick={() => setMenuOpen(false)}
                   className="inline-flex items-center rounded-[8px] border border-[color:var(--b3)] px-4 py-2 text-[14px] font-medium text-[color:var(--t1)] transition-all duration-200 [transition-timing-function:var(--ease)] hover:border-[color:var(--gold-border)] hover:bg-[color:var(--gold-dim)]"
                 >

@@ -1,4 +1,4 @@
-export type OmniQDomain =
+export type ArambhaDomain =
   | "Science"
   | "Finance"
   | "Legal"
@@ -8,16 +8,16 @@ export type OmniQDomain =
   | "History"
   | "General";
 
-export type OmniQApiMessage = {
+export type ArambhaApiMessage = {
   role: "user" | "model";
   parts: [{ text: string }];
 };
 
-export type OmniQMessage = {
+export type ArambhaMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
-  domain?: OmniQDomain;
+  domain?: ArambhaDomain;
   followUps?: string[];
 };
 
