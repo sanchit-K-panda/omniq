@@ -17,8 +17,13 @@ export async function POST(request: Request) {
             controller.enqueue(encoder.encode(chunk));
           });
           controller.close();
-        } catch (error) {
-          console.error("Arambha Stream Error:", error);
+        } catch (error: unknown) {
+          const err = error as { message?: string; status?: unknown };
+          console.error("Arambha Stream Error Detail:", {
+            message: err.message,
+            status: err.status,
+            model: body.messages?.length ? "stream-error" : "init-error",
+          });
           controller.enqueue(
             encoder.encode(
               "[General]\n\n**Ārambha is temporarily unavailable.**\nPlease retry in a moment.\nFOLLOW_UPS: [\"Try again now?\", \"Show me a shorter answer\", \"Can you summarize this in bullets?\"]",
