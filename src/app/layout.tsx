@@ -23,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="min-h-full overflow-x-hidden bg-[color:var(--bg-0)] text-[color:var(--t1)]">
+    <html lang="en" className="antialiased" suppressHydrationWarning>
+      <body className="overflow-x-hidden bg-[color:var(--bg-0)] text-[color:var(--t1)]">
         <SmoothScrollProvider>
           <Navbar />
           {children}

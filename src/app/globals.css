@@ -59,7 +59,6 @@ html {
    Never two identical bg values adjacent. */
 
 body {
-  min-height: 100vh;
   overflow-x: hidden;
   background: var(--bg-0);
   color: var(--t1);
@@ -142,4 +141,21 @@ canvas {
 .arambha-scrollbar::-webkit-scrollbar-thumb {
   background: var(--bg-4);
   border-radius: 9999px;
+}
+
+/* Lenis Recommended CSS */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }

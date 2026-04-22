@@ -13,6 +13,7 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
       smoothWheel: true,
+      autoResize: true,
     });
 
     let frameId = 0;
