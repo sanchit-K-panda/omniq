@@ -98,7 +98,7 @@ export function GrowthOutput({ output, loading }: GrowthOutputProps) {
             {output.reelIdeas.map((idea) => (
               <article
                 key={`${idea.title}-${idea.hook}`}
-                className="min-w-[280px] flex-[0_0_280px] rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-[18px] transition-colors duration-200 hover:border-[color:var(--b2)] sm:min-w-[320px] sm:flex-[0_0_320px]"
+                className="min-w-[260px] flex-[0_0_260px] rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-[18px] transition-colors duration-200 hover:border-[color:var(--b2)] sm:min-w-[320px] sm:flex-[0_0_320px]"
               >
                 <h3 className="mb-3 text-[14px] font-medium text-[color:var(--t1)]">{idea.title}</h3>
 

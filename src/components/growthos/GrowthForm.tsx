@@ -53,7 +53,7 @@ export function GrowthForm({ loading, onSubmit }: GrowthFormProps) {
 
   const fieldClass = (hasError?: boolean) =>
     cn(
-      "h-11 w-full rounded-[8px] border bg-[color:var(--bg-3)] px-3 text-[15px] text-[color:var(--t1)] outline-none transition-all duration-150 [transition-timing-function:var(--ease)] placeholder:text-[color:var(--t3)] focus:border-[color:var(--b3)] focus:shadow-[0_0_0_3px_rgba(255,255,255,0.04)]",
+      "h-11 w-full rounded-[8px] border bg-[color:var(--bg-3)] px-3 text-[16px] text-[color:var(--t1)] outline-none transition-all duration-150 [transition-timing-function:var(--ease)] placeholder:text-[color:var(--t3)] focus:border-[color:var(--b3)] focus:shadow-[0_0_0_3px_rgba(255,255,255,0.04)]",
       hasError ? "border-[rgba(239,68,68,0.5)]" : "border-[color:var(--b1)]",
     );
 
