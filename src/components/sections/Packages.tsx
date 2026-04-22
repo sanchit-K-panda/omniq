@@ -32,7 +32,7 @@ const portfolio = [
 const packages = [
   {
     title: "Launch",
-    price: "35,000",
+    price: "9,999",
     included: [
       "Single page conversion layout",
       "Mobile-first structure",
@@ -44,7 +44,7 @@ const packages = [
   },
   {
     title: "Scale",
-    price: "75,000",
+    price: "16,999",
     included: [
       "Multi-page website architecture",
       "Lead magnet and capture flow",
@@ -57,13 +57,14 @@ const packages = [
   },
   {
     title: "Dominance",
-    price: "1,45,000",
+    price: "24,999",
     included: [
       "Premium narrative website",
       "Offer landing page suite",
       "Automation journey mapping",
       "Performance and UX tuning",
       "Launch handoff support",
+      "Personalised SEO optimization",
     ],
     excluded: [],
     popular: false,
