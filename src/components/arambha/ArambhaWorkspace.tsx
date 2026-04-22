@@ -349,7 +349,7 @@ export function ArambhaWorkspace() {
                       className={cn("mb-6 flex w-full", isAssistant ? "justify-start" : "justify-end")}
                     >
                       {isAssistant ? (
-                        <div className="max-w-[80%]">
+                        <div className="max-w-[95%] sm:max-w-[80%]">
                           <span className="mb-3 inline-flex rounded-full border border-[color:var(--b2)] bg-[color:var(--bg-3)] px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[color:var(--t2)]">
                             {message.domain ?? "General"}
                           </span>
@@ -378,7 +378,7 @@ export function ArambhaWorkspace() {
                           ) : null}
                         </div>
                       ) : (
-                        <div className="max-w-[65%] rounded-[12px] rounded-br-[2px] border border-[color:var(--b1)] bg-[color:var(--bg-3)] px-3.5 py-2.5 text-[15px] leading-[1.65] text-[color:var(--t1)]">
+                        <div className="max-w-[85%] rounded-[12px] rounded-br-[2px] border border-[color:var(--b1)] bg-[color:var(--bg-3)] px-3.5 py-2.5 text-[15px] leading-[1.65] text-[color:var(--t1)] sm:max-w-[65%]">
                           {message.content}
                         </div>
                       )}

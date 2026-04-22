@@ -120,7 +120,7 @@ export function GrowthWorkspace() {
   };
 
   return (
-    <section className="bg-[color:var(--bg-0)] px-6 pb-20 pt-20">
+    <section className="bg-[color:var(--bg-0)] px-6 pb-20 pt-16 sm:pt-20">
       <motion.div
         variants={stagger(0.08)}
         initial="hidden"
@@ -128,19 +128,19 @@ export function GrowthWorkspace() {
         viewport={{ once: true }}
         className="mx-auto w-full max-w-[1080px]"
       >
-        <motion.div variants={fadeUp} className="mb-16 text-center">
+        <motion.div variants={fadeUp} className="mb-12 text-center sm:mb-16">
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.15em] text-[color:var(--gold)]">
             GrowthOS
           </p>
-          <h1 className="mx-auto max-w-2xl font-[var(--display)] text-[42px] font-semibold tracking-[-0.025em] text-[color:var(--t1)] sm:text-[52px]">
+          <h1 className="mx-auto max-w-2xl font-[var(--display)] text-[32px] font-semibold tracking-[-0.025em] text-[color:var(--t1)] sm:text-[52px]">
             Your 30-day growth playbook, generated in seconds.
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-[16px] font-light text-[color:var(--t2)]">
+          <p className="mx-auto mt-4 max-w-xl text-[15px] font-light text-[color:var(--t2)] sm:text-[16px]">
             Precision growth strategy tailored to your market, goals, and platform.
           </p>
         </motion.div>
 
-        <div className="grid items-start gap-12 lg:grid-cols-[400px_1fr]">
+        <div className="grid items-start gap-8 lg:gap-12 lg:grid-cols-[400px_1fr]">
           <div className="lg:sticky lg:top-20">
             <GrowthForm loading={loading} onSubmit={handleGenerate} />
           </div>

@@ -1,33 +1,15 @@
 "use client";
 
-import Autoplay from "embla-carousel-autoplay";
-import useEmblaCarousel from "embla-carousel-react";
+
 import { motion } from "framer-motion";
-import { AtSign, Check, ChevronLeft, ChevronRight, MessageCircle, X } from "lucide-react";
+import { AtSign, Check, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 
 import { fadeUp, stagger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-const portfolio = [
-  {
-    industry: "Real Estate",
-    meta: "Lead funnel website",
-  },
-  {
-    industry: "Health Clinic",
-    meta: "Consultation booking site",
-  },
-  {
-    industry: "Coaching",
-    meta: "Authority brand platform",
-  },
-  {
-    industry: "Hospitality",
-    meta: "Experience-led booking website",
-  },
-];
+
 
 const packages = [
   {
@@ -72,15 +54,7 @@ const packages = [
 ];
 
 export function Packages() {
-  const autoplay = useMemo(
-    () => Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: true }),
-    [],
-  );
 
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { align: "start", loop: true },
-    [autoplay],
-  );
 
   return (
     <section id="packages" className="bg-[color:var(--bg-1)] px-6 py-20">
@@ -104,57 +78,14 @@ export function Packages() {
           Built for clarity, conversion, and long-term brand authority.
         </motion.p>
 
-        <motion.div variants={fadeUp} className="mb-16">
-          <div className="mb-3 flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => emblaApi?.scrollPrev()}
-              className="inline-flex h-8 w-8 items-center justify-center text-[color:var(--t3)] transition-colors duration-200 hover:text-[color:var(--t1)]"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => emblaApi?.scrollNext()}
-              className="inline-flex h-8 w-8 items-center justify-center text-[color:var(--t3)] transition-colors duration-200 hover:text-[color:var(--t1)]"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
 
-          <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex gap-4">
-              {portfolio.map((item) => (
-                <article
-                  key={item.industry}
-                  className="min-w-[320px] overflow-hidden rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-3)] transition-colors duration-200 hover:border-[color:var(--b3)]"
-                >
-                  <div className="flex h-7 items-center gap-1.5 border-b border-[color:var(--b1)] bg-[color:var(--bg-4)] px-3">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--t3)]" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--t3)]" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--t3)]" />
-                    <span className="ml-2 text-[10px] text-[color:var(--t3)]">yoursite.com</span>
-                  </div>
-
-                  <div className="flex aspect-[16/9] items-center justify-center px-4 text-center text-[12px] text-[color:var(--t3)]">
-                    Sample Project - {item.industry}
-                  </div>
-
-                  <div className="border-t border-[color:var(--b1)] bg-[color:var(--bg-4)] px-3 py-2 text-[11px] text-[color:var(--t3)]">
-                    {item.meta}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </motion.div>
 
         <motion.div
           variants={stagger(0.08)}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="mt-16 grid gap-4 lg:grid-cols-3"
+          className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           {packages.map((item) => (
             <motion.article

@@ -58,7 +58,7 @@ export function GrowthOutput({ output, loading }: GrowthOutputProps) {
           Market Thesis
         </p>
         <div className="border-l-2 border-[color:var(--gold)] pl-4">
-          <p className="text-[16px] font-light italic leading-[1.75] text-[color:var(--t2)]">
+          <p className="text-[15px] font-light italic leading-[1.75] text-[color:var(--t2)] sm:text-[16px]">
             {output.marketThesis}
           </p>
         </div>
@@ -94,11 +94,11 @@ export function GrowthOutput({ output, loading }: GrowthOutputProps) {
         </div>
 
         <div className="overflow-hidden" ref={emblaRef}>
-          <div className="flex gap-3">
+          <div className="flex gap-4">
             {output.reelIdeas.map((idea) => (
               <article
                 key={`${idea.title}-${idea.hook}`}
-                className="min-w-[260px] rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-[18px] transition-colors duration-200 hover:border-[color:var(--b2)]"
+                className="min-w-[280px] flex-[0_0_280px] rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-[18px] transition-colors duration-200 hover:border-[color:var(--b2)] sm:min-w-[320px] sm:flex-[0_0_320px]"
               >
                 <h3 className="mb-3 text-[14px] font-medium text-[color:var(--t1)]">{idea.title}</h3>
 

@@ -25,7 +25,7 @@ export function Hero() {
         <motion.h1
           variants={fadeUp}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-7 max-w-[720px] font-[var(--display)] text-[42px] font-semibold leading-[1.05] tracking-[-0.03em] text-[color:var(--t1)] sm:text-[56px] lg:text-[72px]"
+          className="mt-7 max-w-[720px] font-[var(--display)] text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-[color:var(--t1)] sm:text-[56px] lg:text-[72px]"
         >
           The AI that answers <span className="text-[color:var(--gold)]">everything.</span>
         </motion.h1>

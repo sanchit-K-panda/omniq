@@ -60,7 +60,7 @@ export function GrowthForm({ loading, onSubmit }: GrowthFormProps) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="rounded-[16px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-8"
+      className="rounded-[16px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-6 sm:p-8"
     >
       <div className="space-y-5">
         <div>
@@ -147,7 +147,7 @@ export function GrowthForm({ loading, onSubmit }: GrowthFormProps) {
           <label className="mb-2 block text-[11px] font-medium uppercase tracking-[0.12em] text-[color:var(--t2)]">
             Platform
           </label>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {growthPlatforms.map((platform) => {
               const meta = platformMeta[platform];
               const Icon = meta.icon;
