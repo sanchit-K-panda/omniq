@@ -2,16 +2,39 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 import type { GrowthInput, GrowthOutput, ArambhaApiMessage } from "@/lib/types";
 
-const MODEL = "gemini-1.5-flash";
+const DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-lite"];
 
-function getGenAI() {
-  const key = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+function getModelCandidates() {
+  const preferred = process.env.GEMINI_MODEL?.trim();
+  return Array.from(new Set([preferred, ...DEFAULT_MODELS].filter(Boolean))) as string[];
+}
+
+function getGeminiApiKey() {
+  const key =
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.GOOGLE_API_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_GEMINI_API_KEY?.trim();
 
   if (!key) {
-    throw new Error("Missing NEXT_PUBLIC_GEMINI_API_KEY.");
+    throw new Error(
+      "Missing Gemini API key. Set GEMINI_API_KEY (preferred) or GOOGLE_API_KEY. NEXT_PUBLIC_GEMINI_API_KEY is also supported for backward compatibility.",
+    );
   }
 
-  return new GoogleGenerativeAI(key);
+  return key;
+}
+
+function getGenAI() {
+  return new GoogleGenerativeAI(getGeminiApiKey());
+}
+
+function shouldRetryWithNextModel(error: unknown) {
+  if (!error || typeof error !== "object") {
+    return false;
+  }
+
+  const status = Number((error as { status?: unknown }).status);
+  return status === 404 || status === 429 || status === 500 || status === 503;
 }
 
 function cleanJsonText(text: string) {
@@ -31,10 +54,6 @@ Generate a complete, hyper-specific growth playbook. Every idea must feel made f
 
 export async function streamArambha(messages: ArambhaApiMessage[], onChunk: (text: string) => void) {
   const genAI = getGenAI();
-  const model = genAI.getGenerativeModel({
-    model: MODEL,
-    systemInstruction: ARAMBHA_SYSTEM_PROMPT,
-  });
 
   const history = messages.slice(0, -1);
   const last = messages[messages.length - 1]?.parts?.[0]?.text;
@@ -43,28 +62,66 @@ export async function streamArambha(messages: ArambhaApiMessage[], onChunk: (tex
     throw new Error("Missing latest user message.");
   }
 
-  const chat = model.startChat({ history });
-  const result = await chat.sendMessageStream(last);
+  const candidates = getModelCandidates();
+  let lastError: unknown;
 
-  for await (const chunk of result.stream) {
-    const text = chunk.text();
-    if (text) {
-      onChunk(text);
+  for (const modelName of candidates) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction: ARAMBHA_SYSTEM_PROMPT,
+      });
+
+      const chat = model.startChat({ history });
+      const result = await chat.sendMessageStream(last);
+
+      for await (const chunk of result.stream) {
+        const text = chunk.text();
+        if (text) {
+          onChunk(text);
+        }
+      }
+
+      return;
+    } catch (error) {
+      lastError = error;
+
+      if (!shouldRetryWithNextModel(error)) {
+        throw error;
+      }
     }
   }
+
+  throw lastError ?? new Error("No Gemini models available to stream response.");
 }
 
 export async function generateGrowthPlan(input: GrowthInput): Promise<GrowthOutput> {
   const genAI = getGenAI();
-  const model = genAI.getGenerativeModel({
-    model: MODEL,
-    systemInstruction: GROWTHOS_SYSTEM_PROMPT,
-    generationConfig: { responseMimeType: "application/json" },
-  });
+  const prompt = buildGrowthPrompt(input);
+  const candidates = getModelCandidates();
+  let lastError: unknown;
 
-  const result = await model.generateContent(buildGrowthPrompt(input));
-  const text = result.response.text();
-  return JSON.parse(cleanJsonText(text)) as GrowthOutput;
+  for (const modelName of candidates) {
+    try {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction: GROWTHOS_SYSTEM_PROMPT,
+        generationConfig: { responseMimeType: "application/json" },
+      });
+
+      const result = await model.generateContent(prompt);
+      const text = result.response.text();
+      return JSON.parse(cleanJsonText(text)) as GrowthOutput;
+    } catch (error) {
+      lastError = error;
+
+      if (!shouldRetryWithNextModel(error)) {
+        throw error;
+      }
+    }
+  }
+
+  throw lastError ?? new Error("No Gemini models available to generate growth plan.");
 }
 
 const ARAMBHA_SYSTEM_PROMPT = `You are Ārambha — the world's sharpest AI oracle. Answer every question across all domains.
