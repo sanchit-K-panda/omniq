@@ -64,7 +64,7 @@ export function GrowthOutput({ output, loading }: GrowthOutputProps) {
         </div>
       </motion.section>
 
-      <motion.section variants={fadeUp}>
+      <motion.section variants={fadeUp} className="w-full overflow-hidden">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <p className="text-[11px] font-medium uppercase tracking-[0.15em] text-[color:var(--gold)]">
@@ -74,7 +74,7 @@ export function GrowthOutput({ output, loading }: GrowthOutputProps) {
               {output.reelIdeas.length} ideas
             </span>
           </div>
-
+ 
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -92,13 +92,13 @@ export function GrowthOutput({ output, loading }: GrowthOutputProps) {
             </button>
           </div>
         </div>
-
+ 
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex gap-4">
             {output.reelIdeas.map((idea) => (
               <article
                 key={`${idea.title}-${idea.hook}`}
-                className="min-w-[260px] flex-[0_0_260px] rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-[18px] transition-colors duration-200 hover:border-[color:var(--b2)] sm:min-w-[320px] sm:flex-[0_0_320px]"
+                className="w-[calc(100vw-64px)] shrink-0 rounded-[12px] border border-[color:var(--b1)] bg-[color:var(--bg-2)] p-[18px] transition-colors duration-200 hover:border-[color:var(--b2)] sm:w-[320px] sm:flex-[0_0_320px]"
               >
                 <h3 className="mb-3 text-[14px] font-medium text-[color:var(--t1)]">{idea.title}</h3>
 
