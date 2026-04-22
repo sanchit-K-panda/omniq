@@ -11,7 +11,7 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center gap-2 text-[12px] text-[color:var(--t3)]">
           <Link
-            href="https://wa.me/919999999999?text=Hi%20Ārambha%2C%20I%20want%20to%20start."
+            href="https://wa.me/917016918865?text=Hi%20Ārambha%2C%20I%20want%20to%20start."
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors duration-200 hover:text-[color:var(--t1)]"
@@ -20,12 +20,19 @@ export function Footer() {
           </Link>
           <span>·</span>
           <Link
-            href="https://instagram.com"
+            href="https://www.instagram.com/arambha4you/"
             target="_blank"
             rel="noopener noreferrer"
             className="transition-colors duration-200 hover:text-[color:var(--t1)]"
           >
             Instagram
+          </Link>
+          <span>·</span>
+          <Link
+            href="mailto:arambha4you@gmail.com"
+            className="transition-colors duration-200 hover:text-[color:var(--t1)]"
+          >
+            Email
           </Link>
           <span>·</span>
           <span>© 2025 Ārambha</span>

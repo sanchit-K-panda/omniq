@@ -137,7 +137,7 @@ export function Packages() {
               <div className="my-5 h-px w-full bg-[color:var(--b1)]" />
 
               <Link
-                href={`https://wa.me/919999999999?text=${encodeURIComponent(`Hi Ārambha, I want the ${item.title} package.`)}`}
+                href={`https://wa.me/917016918865?text=${encodeURIComponent(`Hi Ārambha, I want the ${item.title} package.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] border border-[rgba(37,211,102,0.25)] text-[14px] font-medium text-[rgba(37,211,102,0.9)] transition-all duration-200 hover:border-[rgba(37,211,102,0.4)] hover:bg-[rgba(37,211,102,0.06)]"
@@ -147,7 +147,7 @@ export function Packages() {
               </Link>
 
               <Link
-                href="https://instagram.com"
+                href="https://www.instagram.com/arambha4you/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-[8px] border border-[rgba(214,41,118,0.25)] text-[14px] font-medium text-[rgba(214,41,118,0.9)] transition-all duration-200 hover:bg-[rgba(214,41,118,0.06)]"
